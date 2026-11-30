@@ -1,0 +1,5 @@
+https://github.com/oracle-samples/posh-ovirt
+
+I have parted ways with Oracle, but wanted to keep some life in this project so I have started this PS Gallery Package, to carry on and to make it much more simple to update the distribution.
+
+Feel free to contact me at itsavant@gmail.com with questions/comments.
