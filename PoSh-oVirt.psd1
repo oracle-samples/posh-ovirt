@@ -9,10 +9,11 @@
 @{
 
 # Script module or binary module file associated with this manifest.
+#RootModule = 'C:\Users\dastewart\Documents\WindowsPowerShell\Modules\VirtOps'
 RootModule = 'PoSh-oVirt.psm1'
 
 # Version number of this module.
-ModuleVersion = '4.5.5.153006'
+ModuleVersion = '4.5.5.1570028'
 
 # Supported PSEditions
 # CompatiblePSEditions = @()
@@ -69,7 +70,7 @@ CLRVersion = '4.0.30319.42000'
 # NestedModules = @()
 
 # Functions to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no functions to export.
-FunctionsToExport = 'Connect-oVirtServer', 'Convert-FromEpochTime', 'Convert-StringToUTF8', 'Convert-ToEpochTime', 
+FunctionsToExport = 'Connect-oVirtServer', 'Convert-FromEpochTime', 'Convert-StringToUTF8', 'Convert-ToEpochTime', 'Convert-oDisk',
                'Copy-oDisk', 'DisConnect-oVirtServer', 'Export-oDisk', 
                'Export-oDiskImage', 'Export-oTemplate', 'Export-oVM', 
                'Format-WebError', 'Get-AuthenticatedSession', 'Get-oAffinityGroup', 
@@ -79,15 +80,16 @@ FunctionsToExport = 'Connect-oVirtServer', 'Convert-FromEpochTime', 'Convert-Str
                'Get-oClusterLevel', 'Get-oComputeResource', 'Get-oCpuProfile', 'Get-oCpuUnit', 'Get-oCpuUnit_v2',
                'Get-oDataCenter', 'Get-oDevice', 'Get-oDiscoveredHost', 'Get-oDisk', 
                'Get-oDiskAttachment', 'Get-oDiskProfile', 'Get-oDiskSnapshot', 
-               'Get-oDomain', 'Get-oEnabledFeature', 'Get-oEvent', 
+               'Get-oDomain', 'Get-oEnabledFeature', 'Get-oEvent', 'Get-oEventSubscription', 
                'Get-oExternalHostProvider', 'Get-oExternalNetworkProvider', 
                'Get-oExternalNetworkProviderConfiguration', 'Get-oFenceAgent', 
-               'Get-oFile', 'Get-oFilter', 'Get-oGlusterBrick', 'Get-oGlusterHook', 
+               'Get-oFile', 'Find-SelfSignCertInStore', 'Find-SelfSignCertInStoreLinux', 
+			   'Get-oFilter', 'Get-oGlusterBrick', 'Get-oGlusterHook', 
                'Get-oGlusterVolume', 'Get-oGraphicsConsole', 'Get-oGroup', 'Get-oHook', 
                'Get-oHost', 'Get-oHostBond', 'Get-oHostDevice', 'Get-oHostFenceUri', 
                'Get-oHostGroup', 'Get-oHostLabel', 'Get-oHostNic', 'Get-oHostNumaNode', 
-               'Get-oIcon', 'Get-oImage', 'Get-oImageTransfer', 'Get-oInstanceType', 
-               'Get-oiScsiBond', 'Get-oJob', 'Get-oKatelloerrata', 'Get-oLineNumber', 
+               'Get-oIcon', 'Get-oImage', 'Get-oImageTransfer', 'Import-CertificateChainRecursively', 
+               'Get-oInstanceType', 'Get-oiScsiBond', 'Get-oJob', 'Get-oKatelloerrata', 'Get-oLineNumber', 
                'Get-oLinkLayerDiscoveryProtocolElement', 'Get-oMacPool', 
                'Get-oNetwork', 'Get-oNetworkAttachment', 'Get-oNetworkFilter', 
                'Get-oNetworkFilterParameter', 'Get-oNetworkLabel', 
@@ -99,7 +101,7 @@ FunctionsToExport = 'Connect-oVirtServer', 'Convert-FromEpochTime', 'Convert-Str
                'Get-oStatistic', 'Get-oStep', 'Get-oStorage', 'Get-oStorageConnection', 
                'Get-oStorageConnectionExtension', 'Get-oStorageDomain', 
                'Get-oStorageServerConnection', 'Get-oTag', 'Get-oTemplate', 
-               'Get-oUnmanagedNetwork', 'Get-oUri', 'Get-oUser', 'Get-oUserOption', 
+               'Get-oUnmanagedNetwork', 'Get-oUri', 'Get-oUser', 'Get-oUserOption', 'Get-oView', 
                'Get-oVirt', 'Get-oVirtEngineLog', 'Get-oVirtLogBundle', 'Get-oVirtToken',
                'Get-oVirtualFunctionAllowedLabel', 
                'Get-oVirtualFunctionAllowedNetwork', 'Get-oVM', 'Get-oVMApplication', 
@@ -107,36 +109,36 @@ FunctionsToExport = 'Connect-oVirtServer', 'Convert-FromEpochTime', 'Convert-Str
                'Get-oVmMediatedDevice', 'Get-oVmNic', 'Get-oVMNumaNode', 'Get-oVmPool', 
                'Get-oVmReportedDevice', 'Get-oVMSession', 'Get-oVNicProfile', 
                'Get-oVolumeType', 'Get-oWatchDog', 'Get-oWeight', 'Get-SSLTLS', 
-               'Import-oDiskImage', 'Import-oVirtCertificate', 
-               'Invoke-oClusterAction', 'Invoke-oHostSSHCommand', 
+               'Import-oDiskImage', 'Import-oVirtCertificate', 'Import-oTemplate', 'Import-VMwareOva',
+               'Invoke-oClusterAction', 'Invoke-oHostSSHCommand', 'Invoke-RunspaceFactory', 
                'Invoke-oVirtSSHCommand', 'IsAdmin', 'Move-oDisk', 'Move-oVM', 
                'New-oAffinityGroup', 'New-oAffinityLabel', 'New-oBookmark', 
                'New-oCluster', 'New-oDataCenter', 'New-oDisk', 'New-oDiskAttachment', 
-               'New-oEvent', 'New-oFenceAgent', 'New-oGroup', 'New-oHost', 
+               'New-oEvent', 'New-oEventSubscription', 'New-oFenceAgent', 'New-oGroup', 'New-oHost', 
                'New-oHostBond', 'New-oiScsiBond', 'New-oIsoFile', 'New-oMacPool', 
                'New-oNetwork', 'New-oNetworkAttachment', 
                'New-oNetworkFilterParameter', 'New-oNetworkLabel', 'New-oPermission', 
-               'New-oRole', 'New-oSnapshot', 'New-oStorageDomain', 'New-oTemplate', 
+               'New-oRole', 'New-oSnapshot', 'New-oStorageDomain', 'New-oTag', 'New-oTagAssignment', 'New-oTemplate', 
                'New-oUser', 'New-oVirtLogBundleToMOS', 'New-oVM', 'New-oVmNic', 'New-oVmPool', 'New-oVNicProfile', 
-               'Open-oHostFenceUri', 'Open-oHostPutty', 'Open-oVirtPutty', 
+               'Open-oHostFenceUri', 'Open-oHostPutty', 'Open-oVirtPutty', 'Protect-oVirtLogOutput',
                'Remove-oAffinityGroup', 'Remove-oAffinityLabel', 'Remove-oBookmark', 
                'Remove-oCluster', 'Remove-oClusterNetwork', 'Remove-oDataCenter', 
-               'Remove-oDisk', 'Remove-oDiskAttachment', 'Remove-oDiskSnapshot', 
+               'Remove-oDisk', 'Remove-oDiskAttachment', 'Remove-oDiskSnapshot', 'Remove-oEventSubscription', 
                'Remove-oFenceAgent', 'Remove-oGraphicsConsole', 'Remove-oGroup', 
                'Remove-oHost', 'Remove-oHostBond', 'Remove-oiScsiBond', 
                'Remove-oMacPool', 'Remove-oNetwork', 'Remove-oNetworkAttachment', 
                'Remove-oNetworkFilterParameter', 'Remove-oNetworkLabel', 
                'Remove-oPermission', 'Remove-oRole', 'Remove-oSnapshot', 
-               'Remove-oStorageDomain', 'Remove-oTemplate', 'Remove-oUser', 
+               'Remove-oStorageDomain', 'Remove-oTag', 'Remove-oTagAssignment', 'Remove-oTemplate', 'Remove-oUser', 
                'Remove-oVM', 'Remove-oVmNic', 'Remove-oVmPool', 'Remove-oVNicProfile', 
-               'Remove-PuttyoHostKeys', 'Restore-oSnapshot', 'Set-oAffinityGroup', 
+               'Remove-PuttyoHostKeys', 'Restore-oSnapshot', 'Send-Json2oVirt','Set-oAffinityGroup', 
                'Set-oAffinityLabel', 'Set-oCluster', 'Set-oClusterNetwork', 
                'Set-oDataCenter', 'Set-oDisk', 'Set-oDiskAttachment', 
                'Set-oFenceAgent', 'Set-oHost', 'Set-oHostBond', 'Set-oHostNic',
                'Set-oImageTransferStatus', 'Set-oiScsiBond', 'Set-oMacPool', 
                'Set-oNetwork', 'Set-oNetworkAttachment', 
                'Set-oNetworkFilterParameter', 'Set-oRole', 'Set-oStorageDomain', 
-               'Set-oTemplate', 'Set-oVM', 'Set-oVmNic', 'Set-oVmPool', 
+               'Set-oTag', 'Set-oTemplate', 'Set-oVM', 'Set-oVmNic', 'Set-oVmPool', 
                'Set-oVMPowerState', 'Set-oVNicProfile', 'Set-SSLTLS', 
                'Show-oMessageBox', 'Show-oVirtConnection', 'Show-oVMDevices', 
                'Start-oVMConsole', 'Stop-oVMMigration', 'Test-oWebServerSSL', 
@@ -173,7 +175,7 @@ PrivateData = @{
         # LicenseUri = ''
 
         # A URL to the main website for this project.
-        ProjectUri = 'https://github.cerner.com/CTS/PoSh-oVirt'
+        ProjectUri = 'https://www.powershellgallery.com/packages/PoSh-oVirt'
 
         # A URL to an icon representing this module.
         IconUri = 'http://www.davidastewart.com/favicon.ico'
